@@ -1,340 +1,67 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Portafolio — Gaspy</title>
-  <!-- Favicon / site logo: coloca assets/site-logo.png o assets/favicon.ico -->
-  <link rel="icon" href="assets/site-logo.png">
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    .audio-player {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: rgba(0, 0, 0, 0.8);
-      padding: 15px;
-      border-radius: 12px;
-      z-index: 1000;
-      min-width: 300px;
-    }
-    .audio-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .audio-player button {
-      background: var(--accent);
-      border: none;
-      color: white;
-      padding: 5px 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .audio-player button:hover {
-      opacity: 0.9;
-    }
-    .song-info {
-      color: white;
-      font-size: 14px;
-      margin-bottom: 8px;
-    }
-    .song-progress {
-      width: 100%;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 2px;
-      cursor: pointer;
-      margin-bottom: 8px;
-    }
-    .progress-bar {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 2px;
-      width: 0%;
-      transition: width 0.1s linear;
-    }
-    .playlist {
-      max-height: 150px;
-      overflow-y: auto;
-      margin-top: 10px;
-    }
-    .playlist-item {
-      color: white;
-      padding: 5px;
-      cursor: pointer;
-      border-radius: 4px;
-      transition: background 0.2s;
-    }
-    .playlist-item:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-    .playlist-item.active {
-      background: rgba(var(--accent-rgb), 0.3);
-    }
-    /* Personalización de la barra de desplazamiento para la playlist */
-    .playlist::-webkit-scrollbar {
-      width: 6px;
-    }
-    .playlist::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 3px;
-    }
-    .playlist::-webkit-scrollbar-thumb {
-      background: var(--accent);
-      border-radius: 3px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gaspy — proyectos de software, automatización, seguridad de comunidades e IA local.">
+<meta name="theme-color" content="#0b1019">
+<meta name="discord-profile-endpoint" content="">
+<title>Gaspy · Desarrollo y proyectos</title>
+<link rel="icon" href="data:image/webp;base64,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">
+<style>
+:root{color-scheme:dark;--bg:#0b1019;--surface:#111a28;--line:#263344;--ink:#f0f4fb;--muted:#a9b7cb;--accent:#80e3c2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0,#172b40 0,transparent 45%),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}
+a{color:var(--accent);text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line)}nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;flex-wrap:wrap}.brand{font-size:1.2rem;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.04em}.links{display:flex;gap:18px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-size:.88rem}.links a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;padding:76px 0 56px}.eyebrow{color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(3rem,8vw,5.4rem);letter-spacing:-.07em;line-height:1;margin:14px 0 20px}h2{font-size:clamp(1.65rem,4vw,2.15rem);letter-spacing:-.045em;line-height:1.2;margin:0 0 16px}h3{margin:0 0 9px;font-size:1.28rem;letter-spacing:-.025em}p{margin:0 0 14px}.lead{font-size:1.12rem;max-width:660px;color:var(--muted)}.avatar-card{text-align:center;padding:22px;min-width:185px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}.avatar{display:block;width:112px;height:112px;border-radius:24px;object-fit:cover;margin:0 auto 14px;border:1px solid var(--line)}.handle{display:block;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}.profile-source{font-size:.72rem;color:var(--muted);margin-top:8px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.button{display:inline-block;border:1px solid var(--line);padding:10px 17px;border-radius:9px;text-decoration:none;color:var(--ink);font-weight:650;font-size:.9rem}.primary{background:var(--accent);color:#09221b;border-color:var(--accent)}.button:hover{filter:brightness(1.1)}
+section{padding:32px 0;border-top:1px solid var(--line)}.section-intro{color:var(--muted);max-width:720px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.card{background:var(--surface);border:1px solid var(--line);padding:24px;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}.card p{color:var(--muted);flex:1}.tag{display:inline-block;color:var(--accent);font-size:.72rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}.card a{font-size:.88rem;font-weight:650}.stack{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.stack span{border:1px solid var(--line);padding:4px 10px;border-radius:6px;font-size:.78rem;color:var(--muted)}.community{max-width:720px}.music{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.music p{color:var(--muted)}footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 0;font-size:.82rem}
+@media(max-width:620px){.wrap{width:calc(100% - 32px)}.hero{grid-template-columns:1fr;padding:42px 0 30px;gap:24px}.avatar-card{grid-row:1;text-align:left;display:grid;grid-template-columns:76px 1fr;gap:4px 16px;align-items:center;min-width:0;padding:16px}.avatar{width:76px;height:76px;margin:0;grid-row:span 3;border-radius:16px}.profile-source{margin-top:0}.grid,.music{grid-template-columns:1fr}.links{gap:12px}.card{padding:20px}section{padding:26px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-top">
-      <div class="header-left">
-        <div class="site-title">
-          <h1>Portafolio</h1>
-          <p class="subtitle">Experiencias y servidores ordenados por importancia</p>
-        </div>
-      </div>
-      <button class="menu-toggle" aria-label="Menú de navegación">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav class="main-nav">
-        <a href="/" class="nav-link active">🏠 Inicio</a>
-        <a href="/canciones" class="nav-link">🎵 Mi Música</a>
-      </nav>
-      <div class="profile">
-        <!-- Sustituye assets/profile.svg por tu imagen real si la tienes -->
-        <img src="assets/profile.gif" alt="Foto de perfil" class="profile-pic">
-        <div class="profile-meta">
-          <div class="name">Gaspy</div>
-          <div class="discord">the_gaspy_games</div>
-        </div>
-      </div>
-    </div>
-  </header>
-  <main class="container">
-    <section id="about">
-      <h2>Sobre mí</h2>
-      <div class="about-content">
-        <p><strong>Desarrollo y Moderación:</strong> Soy Gaspy, un apasionado desarrollador de bots y moderador de servidores de Discord. Me especializo en la configuración, gestión y administración de comunidades online, asegurando un entorno positivo y bien organizado.</p>
-        
-        <p><strong>Música e Intereses:</strong> Como amante de la música, tengo una especial fascinación por la música japonesa, incluyendo:</p>
-        <ul class="interests-list">
-          <li>J-pop y música Vocaloid</li>
-          <li>Artistas icónicos como Hatsune Miku, Kasane Teto y ADO</li>
-          <li>Clásicos de la década del 2010</li>
-          <li>La Oreja de Van Gogh y otros artistas diversos</li>
-        </ul>
-
-        <p><strong>Experiencia:</strong> A lo largo de mi trayectoria, he contribuido al crecimiento y desarrollo de múltiples comunidades de Discord, implementando sistemas de moderación efectivos y desarrollando soluciones personalizadas mediante bots.</p>
-      </div>
-    </section>
-
-    <section id="experiencias">
-      <h2>Servidores y roles</h2>
-      <p class="note">Ordenados de más importante a menos importante (según roles/impacto).</p>
-      <ol class="servers-list">
-        <li>
-          <div class="server-entry">
-            <img src="assets/nex.png" alt="nexgeneration" class="server-img">
-            <div class="server-content">
-              <h3>nexgeneration <span class="role">Fundador · Developer (Discord)</span></h3>
-              <p>Rol: Fundador y desarrollador en Discord. Nexgeneration es un servidor de minecraft en el cual he trabajado en la creación de bots y la configuración del Discord.</p>
-            </div>
-            <div class="server-actions">
-              <a class="join-button" href="https://discord.gg/Kjbt7aUGJq" target="_blank" rel="noopener">Unirse</a>
-            </div>
-          </div>
-        </li>
-        <li>
-          <div class="server-entry">
-            <img src="assets/bitsonic.png" alt="El BitSonico Community" class="server-img">
-            <div class="server-content">
-              <h3>El BitSonico Community <span class="role">Manager · Developer</span></h3>
-              <p>Rol: Manager y desarrollador. Configuración de bots y soporte técnico.</p>
-            </div>
-            <div class="server-actions">
-              <a class="join-button" href="https://discord.gg/kYpcsXu3gP" target="_blank" rel="noopener">Unirse</a>
-            </div>
-          </div>
-        </li>
-
-        <li>
-          <div class="server-entry">
-            <img src="assets/imkodo.png" alt="El sotano de ImKodo" class="server-img">
-            <div class="server-content">
-              <h3>El sotano de ImKodo <span class="role">Manager</span></h3>
-              <p>Rol: Manager. Apoyo en organización y moderación.</p>
-            </div>
-            <div class="server-actions">
-              <a class="join-button" href="https://discord.gg/JnzWaDUYfm" target="_blank" rel="noopener">Unirse</a>
-            </div>
-          </div>
-        </li>
-
-        <li>
-          <div class="server-entry">
-            <img src="assets/crafting.png" alt="TheCrafting community" class="server-img">
-            <div class="server-content">
-              <h3>TheCrafting community <span class="role">Manager</span></h3>
-              <p>Rol: Manager. Gestión de eventos y administración de la comunidad.</p>
-            </div>
-            <div class="server-actions">
-              <a class="join-button" href="https://discord.gg/62mmSbGTwC" target="_blank" rel="noopener">Unirse</a>
-            </div>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section id="contact">
-      <h2>Contacto</h2>
-      <p>• Discord: <em>the_gaspy_games</em></p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>Hecho con ♥ — Gaspy ft.ChatGPT (Gracias bro)</p>
-    </div>
-  </footer>
-
-  <div class="audio-player">
-    <div class="song-info">
-      <span id="currentSong">Selecciona una canción</span>
-    </div>
-    <div class="song-progress" id="progressContainer">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
-    <div class="audio-controls">
-      <button onclick="previousSong()">⏮</button>
-      <button onclick="toggleMusic()" id="musicToggle">▶</button>
-      <button onclick="nextSong()">⏭</button>
-    </div>
-    <div class="playlist" id="playlist">
-      <!-- Las canciones se agregarán aquí dinámicamente -->
-    </div>
-    <audio id="bgMusic">
-      Tu navegador no soporta el elemento de audio.
-    </audio>
-  </div>
-
-  <script>
-    // Lista de canciones (actualiza esta lista con tus canciones)
-    const songs = [
-      {
-        title: "Monitoring instrumental (DECO*27)",
-        file: "assets/music/cancion1.mp3"
-      }
-      // Puedes agregar más canciones aquí
-    ];
-
-    let currentSongIndex = 0;
-    let isPlaying = false;
-    const music = document.getElementById('bgMusic');
-    const musicButton = document.getElementById('musicToggle');
-    const currentSongElement = document.getElementById('currentSong');
-    const progressBar = document.getElementById('progressBar');
-    const progressContainer = document.getElementById('progressContainer');
-    const playlist = document.getElementById('playlist');
-
-    // Inicializar la playlist
-    function initializePlaylist() {
-      playlist.innerHTML = songs.map((song, index) => `
-        <div class="playlist-item ${index === currentSongIndex ? 'active' : ''}" 
-             onclick="playSongAtIndex(${index})">
-          ${song.title}
-        </div>
-      `).join('');
-    }
-
-    function updatePlaylistSelection() {
-      document.querySelectorAll('.playlist-item').forEach((item, index) => {
-        item.classList.toggle('active', index === currentSongIndex);
-      });
-    }
-
-    function loadCurrentSong() {
-      const song = songs[currentSongIndex];
-      music.src = song.file;
-      currentSongElement.textContent = song.title;
-      if (isPlaying) {
-        music.play();
-      }
-      updatePlaylistSelection();
-    }
-
-    function toggleMusic() {
-      if (isPlaying) {
-        music.pause();
-        musicButton.textContent = '▶';
-      } else {
-        music.play();
-        musicButton.textContent = '⏸';
-      }
-      isPlaying = !isPlaying;
-    }
-
-    function nextSong() {
-      currentSongIndex = (currentSongIndex + 1) % songs.length;
-      loadCurrentSong();
-    }
-
-    function previousSong() {
-      currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
-      loadCurrentSong();
-    }
-
-    function playSongAtIndex(index) {
-      currentSongIndex = index;
-      loadCurrentSong();
-      if (!isPlaying) {
-        toggleMusic();
+<header><nav class="wrap" aria-label="Navegación principal"><a class="brand" href="/">gaspy<span style="color:var(--accent)">.</span></a><div class="links"><a href="#proyectos">Proyectos</a><a href="#comunidad">Comunidad</a><a href="/canciones">Mi música</a><a href="https://github.com/TheGaspyGames">GitHub</a></div></nav></header>
+<main class="wrap">
+<div class="hero">
+<div><span class="eyebrow">Desarrollo · Tecnología · Creatividad</span><h1>Hola, soy Gaspy.</h1><p class="lead">Desarrollador autodidacta. Me gusta crear herramientas útiles, automatizar procesos, mejorar el rendimiento del software y experimentar con nuevas tecnologías.</p><p class="lead">Trabajo en proyectos de seguridad para Discord, inteligencia artificial local, automatización y gráficos para videojuegos. Aprendo creando, probando y mejorando mis propios proyectos, con apoyo de herramientas de IA.</p><div class="actions"><a class="button primary" href="#proyectos">Explorar proyectos</a><a class="button" href="https://github.com/TheGaspyGames">Ver GitHub</a></div></div>
+<div class="avatar-card"><img id="profile-avatar" class="avatar" width="112" height="112" alt="Avatar de Gaspy" src="data:image/webp;base64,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"><strong id="profile-name">Gaspy</strong><span id="profile-handle" class="handle">Discord · the_gaspy_games</span><span id="profile-source" class="profile-source">Perfil personal</span></div>
+</div>
+<section id="proyectos"><span class="eyebrow">Lo que construyo</span><h2>Proyectos destacados</h2><p class="section-intro">Software propio, herramientas experimentales y proyectos en desarrollo. Sin cifras de adopción ni lanzamientos que no estén confirmados.</p>
+<div class="grid">
+<article class="card"><span class="tag">Discord · Seguridad</span><h3>SentinelCord</h3><p>Bot en español con protección anti-raid y anti-nuke, cuarentena de bots, moderación y respaldos. Diseñado para ejecutarse en infraestructura propia.</p><div class="stack"><span>Node.js</span><span>Discord.js</span><span>SQLite</span></div><a href="https://github.com/TheGaspyGames/SentinelCord">Ver repositorio ↗</a></article>
+<article class="card"><span class="tag">IA local · Herramientas</span><h3>LocalAI Doctor</h3><p>CLI de diagnóstico de solo lectura para conocer el hardware, estimar requisitos de memoria y orientar la ejecución de modelos locales. Incluye informes en español e inglés.</p><div class="stack"><span>Python</span><span>CLI</span><span>Hardware</span></div><a href="https://github.com/TheGaspyGames/localai-doctor">Ver repositorio ↗</a></article>
+<article class="card"><span class="tag">Automatización · En desarrollo</span><h3>ORDO</h3><p>Proyecto de automatización empresarial orientado a gestionar consultas frecuentes, organizar pedidos y reducir tareas repetitivas en pequeños negocios.</p><div class="stack"><span>Python</span><span>Flask</span><span>SQLite</span></div></article>
+<article class="card"><span class="tag">Gráficos · Experimental</span><h3>LUMORA</h3><p>Shaderpack experimental para Minecraft con perfiles gráficos y un enfoque en equilibrar calidad visual y rendimiento, incluso en hardware modesto.</p><div class="stack"><span>GLSL</span><span>Iris</span><span>Sodium</span></div></article>
+</div></section>
+<section id="comunidad"><span class="eyebrow">Discord</span><h2>Comunidad</h2><article class="card community"><span class="tag">Comunidad actual</span><h3>Los Bugs De Marcos</h3><p>La comunidad de Discord que destaco actualmente. También me interesa desarrollar herramientas que faciliten la organización y el trabajo de los equipos de moderación.</p></article></section>
+<section id="musica" class="music"><div><span class="eyebrow">Fuera del código</span><h2>La música también importa.</h2><p>Vocaloid, J-pop, Rachie, DECO*27, Hatsune Miku, Kasane Teto, Ado y clásicos de los 2010 forman parte de lo que escucho.</p></div><a class="button" href="/canciones">Mi música ↗</a></section>
+<section id="contacto"><h2>Encuéntrame</h2><p class="section-intro">Puedes explorar mis proyectos y contribuciones en <a href="https://github.com/TheGaspyGames">GitHub</a>. Mi alias en Discord aparece en la tarjeta de perfil.</p></section>
+</main>
+<footer><div class="wrap">Gaspy · Portafolio personal · Actualizado en diciembre de 2026</div></footer>
+<script>
+'use strict';
+(async function syncProfile(){
+  const endpoint=document.querySelector('meta[name="discord-profile-endpoint"]').content.trim();
+  if(!endpoint)return;
+  try{
+    const url=new URL(endpoint);
+    if(url.protocol!=='https:')return;
+    const res=await fetch(url,{signal:AbortSignal.timeout(5000),credentials:'omit',cache:'no-store',redirect:'error'});
+    if(!res.ok)return;
+    const profile=await res.json();
+    if(typeof profile.username!=='string'||!profile.username||profile.username.length>80)return;
+    document.getElementById('profile-handle').textContent='Discord · '+profile.username;
+    if(typeof profile.displayName==='string'&&profile.displayName.trim()&&profile.displayName.length<=80)document.getElementById('profile-name').textContent=profile.displayName;
+    if(typeof profile.avatarUrl==='string'){
+      const avatar=new URL(profile.avatarUrl);
+      if(avatar.protocol==='https:'&&avatar.hostname==='cdn.discordapp.com'){
+        const img=document.getElementById('profile-avatar'),fallback=img.src;
+        img.addEventListener('error',()=>{img.src=fallback},{once:true});img.src=avatar.href;
       }
     }
-
-    // Actualizar la barra de progreso
-    music.addEventListener('timeupdate', () => {
-      const progress = (music.currentTime / music.duration) * 100;
-      progressBar.style.width = `${progress}%`;
-    });
-
-    // Permitir cambiar la posición de la canción haciendo clic en la barra de progreso
-    progressContainer.addEventListener('click', (e) => {
-      const clickPosition = e.offsetX / progressContainer.offsetWidth;
-      music.currentTime = clickPosition * music.duration;
-    });
-
-    // Reproducir siguiente canción cuando termine la actual
-    music.addEventListener('ended', () => {
-      nextSong();
-    });
-
-    // Inicializar el reproductor
-    initializePlaylist();
-    loadCurrentSong();
-  </script>
-  <script>
-    // Menú de hamburguesa
-    const menuToggle = document.querySelector('.menu-toggle');
-    const mainNav = document.querySelector('.main-nav');
-
-    menuToggle.addEventListener('click', () => {
-      menuToggle.classList.toggle('active');
-      mainNav.classList.toggle('active');
-    });
-
-    // Cerrar el menú al hacer clic fuera
-    document.addEventListener('click', (e) => {
-      if (!menuToggle.contains(e.target) && !mainNav.contains(e.target)) {
-        menuToggle.classList.remove('active');
-        mainNav.classList.remove('active');
-      }
-    });
-  </script>
+    document.getElementById('profile-source').textContent='Sincronizado con Discord';
+  }catch{ /* conservar el perfil estático */ }
+})();
+</script>
 </body>
 </html>
