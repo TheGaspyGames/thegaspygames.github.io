@@ -41,9 +41,17 @@
   }
 }
 </style>
+<style id="personal-section-styles">
+.personal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.personal-grid .card{overflow-wrap:anywhere}
+.personal-grid .stack{margin-bottom:12px}
+.personal-grid .card a{margin-top:auto}
+@media(max-width:900px){.personal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.personal-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Navegación principal"><a class="brand" href="/">gaspy.</a><div class="links"><a href="#proyectos">Proyectos</a><a href="#comunidad">Comunidad</a><a href="/canciones">Mi música</a></div><a class="button primary nav-cta" href="https://github.com/TheGaspyGames">GitHub →</a></nav></header>
+<header><nav class="wrap" aria-label="Navegación principal"><a class="brand" href="/">gaspy.</a><div class="links"><a href="#proyectos">Proyectos</a><a href="#comunidad">Comunidad</a><a href="#sobre-mi">Sobre mí</a><a href="/canciones">Mi música</a></div><a class="button primary nav-cta" href="https://github.com/TheGaspyGames">GitHub →</a></nav></header>
 <main>
 <div class="hero wrap">
 <div class="hero-copy"><span class="eyebrow">Portafolio personal · Desarrollo y tecnología</span><h1>Hola, soy Gaspy.<br>Me gusta <em>crear.</em></h1><p class="lead">Desarrollador autodidacta. Construyo herramientas para Discord, IA local, automatización y videojuegos. Aprendo experimentando, probando y mejorando mis proyectos con apoyo de IA.</p><div class="actions"><a class="button primary" href="#proyectos">Explorar proyectos</a><a class="button" href="https://github.com/TheGaspyGames">Ver GitHub →</a></div></div>
@@ -68,8 +76,17 @@
 <article class="card community"><img src="assets/bitsonic.png" alt="Icono de El BitSonico Community" width="80" height="80" loading="lazy" decoding="async" style="object-fit:cover;border-radius:16px;margin-bottom:20px"><span class="tag">Manager · Developer</span><h3>El BitSonico Community</h3><p>Configuración de bots y soporte técnico. He participado como manager y desarrollador.</p><a class="button" href="https://discord.gg/kYpcsXu3gP" target="_blank" rel="noopener noreferrer">Unirse a Bitsonic ↗</a></article>
 <article class="card community"><span class="tag">Comunidad de Discord</span><h3>La cueva de ꧁1𝖒𝖐𝖔𝖉0꧂</h3><p>Otra comunidad de Discord que quiero destacar.</p><a class="button" href="https://discord.gg/hGeBdUxYKx" target="_blank" rel="noopener noreferrer">Unirse al servidor ↗</a></article>
 </div></div></section>
-<section id="musica" class="fog"><div class="wrap music"><div><span class="eyebrow">Fuera del código</span><h2>La música también importa.</h2><p>Vocaloid, J-pop, Rachie, DECO*27, Hatsune Miku, Kasane Teto, Ado y clásicos de los 2010 forman parte de lo que escucho. En mi laboratorio musical comparto canciones generadas mediante inteligencia artificial generativa.</p></div><a class="button" href="/canciones">Mi música →</a></div></section>
-<section id="contacto"><div class="wrap"><h2>Siempre aprendiendo.</h2><p class="section-intro">Explora mis proyectos y contribuciones en GitHub. Mi alias de Discord está en la tarjeta de perfil.</p><a href="https://github.com/TheGaspyGames">Ver mi perfil de GitHub →</a></div></section>
+<section id="musica" class="fog"><div class="wrap music"><div><span class="eyebrow">Laboratorio musical</span><h2>La música también importa.</h2><p>Vocaloid, J-pop, Rachie, DECO*27, Hatsune Miku, Kasane Teto, Ado y clásicos de los 2010 forman parte de lo que escucho. En mi laboratorio musical comparto canciones generadas mediante inteligencia artificial generativa.</p></div><a class="button" href="/canciones">Mi música →</a></div></section>
+<section id="sobre-mi"><div class="wrap">
+<span class="eyebrow">Un poco más sobre mí</span>
+<h2>Fuera del código.</h2>
+<p class="section-intro">No todo lo que hago tiene que acabar en un repositorio. Cuando no estoy desarrollando algo, probablemente estoy escuchando música, jugando o probando alguna cosa nueva.</p>
+<div class="grid personal-grid">
+<article class="card"><span class="tag">Lo que escucho</span><h3>Vocaloid, J-pop y electrónica.</h3><p>Rachie es una de mis artistas favoritas. Escucho mucho a DECO*27, Hatsune Miku, Kasane Teto y Ado. También me gustan los clásicos de la electrónica de los 2010; «Levels», de Avicii, es una de esas canciones a las que siempre vuelvo.</p><div class="stack"><span>Rachie</span><span>Vocaloid</span><span>Avicii</span></div><a href="/canciones/">Explorar mi laboratorio musical →</a></article>
+<article class="card"><span class="tag">Videojuegos</span><h3>Jugar y experimentar.</h3><p>Me gustan Minecraft, Fortnite y GTA V. En Minecraft disfruto tanto jugando como experimentando con shaders y rendimiento; de ahí salió LUMORA. En Fortnite prefiero las partidas sin construcción.</p><div class="stack"><span>Minecraft</span><span>Fortnite</span><span>GTA V</span></div></article>
+<article class="card"><span class="tag">Curiosidad tecnológica</span><h3>Probar cosas nuevas.</h3><p>Me entretiene probar modelos de IA local, comparar el rendimiento del hardware y entender cómo funcionan las aplicaciones. Muchas veces empiezo un proyecto simplemente porque quiero saber si puedo hacerlo.</p><div class="stack"><span>IA local</span><span>Hardware</span><span>Software</span></div></article>
+</div></div></section>
+<section id="contacto" class="fog"><div class="wrap"><h2>Siempre aprendiendo.</h2><p class="section-intro">Explora mis proyectos y contribuciones en GitHub. Mi alias de Discord está en la tarjeta de perfil.</p><a href="https://github.com/TheGaspyGames">Ver mi perfil de GitHub →</a></div></section>
 </main>
 <footer><div class="wrap footer-inner"><span>Gaspy · Portafolio personal</span><span>Actualizado en diciembre de 2026</span></div></footer>
 <script>
