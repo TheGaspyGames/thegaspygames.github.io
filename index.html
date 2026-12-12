@@ -16,6 +16,31 @@
 @media(max-width:900px){.community-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.community-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style id="portfolio-motion">
+@media(prefers-reduced-motion:no-preference){
+  @keyframes gaspy-enter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+  header nav{animation:gaspy-enter .55s cubic-bezier(.22,1,.36,1) both}
+  .hero-copy>.eyebrow,.hero-copy>h1,.hero-copy>.lead,.hero-copy>.actions{animation:gaspy-enter .75s cubic-bezier(.22,1,.36,1) both}
+  .hero-copy>h1{animation-delay:90ms}
+  .hero-copy>.lead{animation-delay:180ms}
+  .hero-copy>.actions{animation-delay:270ms}
+  .artifacts>*{animation:gaspy-enter .75s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(320ms + var(--motion-index,0)*90ms)}
+  .artifacts>:nth-child(2){--motion-index:1}
+  .artifacts>:nth-child(3){--motion-index:2}
+  .artifacts>:nth-child(4){--motion-index:3}
+  .card,.artifact,.avatar-card{transition:translate .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease}
+  .button{transition:background-color .2s,color .2s,scale .2s}
+  .button:active{scale:.96}
+  .links a{position:relative}
+  .links a::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:currentColor;scale:0 1;transform-origin:left;transition:scale .25s ease}
+  .links a:hover::after,.links a:focus-visible::after{scale:1 1}
+  @media(hover:hover) and (pointer:fine){
+    .card:hover,.artifact:hover,.avatar-card:hover{translate:0 -5px;box-shadow:var(--shadow-artifact)}
+    .button:hover{scale:1.035}
+    .button:active{scale:.96}
+  }
+}
+</style>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Navegación principal"><a class="brand" href="/">gaspy.</a><div class="links"><a href="#proyectos">Proyectos</a><a href="#comunidad">Comunidad</a><a href="/canciones">Mi música</a></div><a class="button primary nav-cta" href="https://github.com/TheGaspyGames">GitHub →</a></nav></header>
@@ -90,6 +115,25 @@
   syncProfile();
   setInterval(syncProfile,10000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncProfile();});
+})();
+</script>
+<script id="portfolio-reveal">
+(() => {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({target,isIntersecting}) => {
+      if (!isIntersecting) return;
+      observer.unobserve(target);
+      if (motion.matches || target.matches(':focus-within')) return;
+      const delay = target.classList.contains('card') ? Math.min(Array.from(target.parentElement.children).indexOf(target),3)*65 : 0;
+      target.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:620,delay,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+    });
+  },{threshold:.06});
+  document.querySelectorAll('main section h2, main section .section-intro, main section .card, #musica .music > div, #musica .button, #contacto .wrap > a').forEach(el => {
+    if(el.closest('#musica .music > div') && !el.matches('#musica .music > div')) return;
+    observer.observe(el);
+  });
 })();
 </script>
 </body>
