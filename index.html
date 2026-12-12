@@ -19,12 +19,12 @@
 <style id="portfolio-motion">
 @media(prefers-reduced-motion:no-preference){
   @keyframes gaspy-enter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
-  header nav{animation:gaspy-enter .55s cubic-bezier(.22,1,.36,1) both}
-  .hero-copy>.eyebrow,.hero-copy>h1,.hero-copy>.lead,.hero-copy>.actions{animation:gaspy-enter .75s cubic-bezier(.22,1,.36,1) both}
+  header nav{animation:gaspy-enter .55s cubic-bezier(.22,1,.36,1) backwards}
+  .hero-copy>.eyebrow,.hero-copy>h1,.hero-copy>.lead,.hero-copy>.actions{animation:gaspy-enter .75s cubic-bezier(.22,1,.36,1) backwards}
   .hero-copy>h1{animation-delay:90ms}
   .hero-copy>.lead{animation-delay:180ms}
   .hero-copy>.actions{animation-delay:270ms}
-  .artifacts>*{animation:gaspy-enter .75s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(320ms + var(--motion-index,0)*90ms)}
+  .artifacts>*{animation:gaspy-enter .75s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(320ms + var(--motion-index,0)*90ms)}
   .artifacts>:nth-child(2){--motion-index:1}
   .artifacts>:nth-child(3){--motion-index:2}
   .artifacts>:nth-child(4){--motion-index:3}
