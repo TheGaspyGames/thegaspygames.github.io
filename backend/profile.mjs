@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 export function createProfileServer({userId, token, origin='https://thegaspygames.github.io', fetchImpl=fetch, now=Date.now}){
   if(!/^\d{17,20}$/.test(userId||'') || !token) throw new Error('Configure DISCORD_USER_ID and DISCORD_BOT_TOKEN');
   let cache=null, inFlight=null, retryAt=0;
-  const cacheMs=5*60*1000, staleMs=24*60*60*1000;
+  const cacheMs=10_000, staleMs=24*60*60*1000;
   async function refresh(){
     if(cache && now()-cache.at<cacheMs) return cache.value;
     if(inFlight) return inFlight;
@@ -28,7 +28,7 @@ export function createProfileServer({userId, token, origin='https://thegaspygame
         if(u.id!==userId || typeof u.username!=='string' || !u.username || u.username.length>80) throw new Error('Invalid profile');
         const validAvatar=typeof u.avatar==='string' && /^(?:a_)?[0-9a-f]{32}$/.test(u.avatar);
         const value={username:u.username,displayName:typeof u.global_name==='string' && u.global_name.length<=80 && u.global_name.trim()?u.global_name:u.username,
-          avatarUrl:validAvatar?'https://cdn.discordapp.com/avatars/'+userId+'/'+u.avatar+'.webp?size=128':null};
+          avatarUrl:validAvatar?'https://cdn.discordapp.com/avatars/'+userId+'/'+u.avatar+(u.avatar.startsWith('a_')?'.gif':'.webp')+'?size=128':null};
         cache={at:now(),value};
         return value;
       }catch{
@@ -48,7 +48,7 @@ export function createProfileServer({userId, token, origin='https://thegaspygame
     if(req.method!=='GET'){res.setHeader('Allow','GET');res.writeHead(405);return res.end('{"error":"method not allowed"}');}
     const profile=await refresh();
     if(!profile){res.setHeader('Cache-Control','no-store');res.writeHead(503);return res.end('{"error":"profile unavailable"}');}
-    res.setHeader('Cache-Control','public, max-age=60');
+    res.setHeader('Cache-Control','no-store');
     return res.end(JSON.stringify(profile));
   });
 }
