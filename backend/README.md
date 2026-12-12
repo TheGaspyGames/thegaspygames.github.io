@@ -17,8 +17,8 @@ GitHub Pages sirve la portada estática. El perfil funciona sin backend gracias 
 4. Usa tu proxy inverso HTTPS existente para dirigir únicamente `/profile` al puerto local 8787. No publiques ese puerto directamente. Comprueba que el dominio y el certificado sean válidos.
 5. En `index.html`, rellena el atributo `content` de la etiqueta meta `discord-profile-endpoint` con la URL HTTPS pública terminada en `/profile`. Publica ese cambio en GitHub Pages.
 
-El endpoint publica solo nombre de usuario, nombre visible y URL de avatar de una cuenta fija. Es público: CORS no es autenticación. No incluyas datos que no quieras publicar. No se registra actividad, servidores, mensajes ni presencia. La caché dura cinco minutos, con pausa de reintento y respaldo temporal si falla Discord. Si el endpoint no responde, la web mantiene su perfil estático.
+El endpoint publica solo nombre de usuario, nombre visible y URL de avatar de una cuenta fija. Es público: CORS no es autenticación. No incluyas datos que no quieras publicar. No se registra actividad, servidores, mensajes ni presencia. La caché del servidor dura diez segundos, con pausa de reintento y respaldo temporal si falla Discord. La página consulta al abrirse, cada diez segundos mientras está visible y al volver a la pestaña. Los avatares animados conservan el formato GIF. El cambio suele aparecer en segundos, pero no es instantáneo garantizado (depende de Discord y de la red). Si el endpoint no responde, la web mantiene su perfil estático.
 
 Nunca uses un token de usuario de Discord ni pegues un token de bot en HTML, commits, capturas o chats. Si ya se expuso uno, revócalo y genera otro.
 
-No se ha desplegado en Oracle ni probado con credenciales reales.
+El servicio no requiere OAuth de visitantes: la cuenta se vincula una vez configurando su ID de Discord en Oracle. No se ha desplegado en Oracle ni probado con credenciales reales.
