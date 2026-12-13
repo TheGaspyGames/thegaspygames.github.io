@@ -49,15 +49,37 @@
 @media(max-width:900px){.personal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.personal-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style id="gaspy-microinteractions">
+.reading-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;pointer-events:none;background:transparent}
+.reading-progress span{display:block;width:100%;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.links a[aria-current="location"]::after{scale:1 1}
+.link-arrow{display:inline-block}
+.profile-copy{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;margin-top:4px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:12px;cursor:pointer;max-width:100%;text-align:left}
+.profile-copy:hover{background:var(--color-mist-gray)}
+.copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+  .link-arrow{transition:transform .24s cubic-bezier(.22,1,.36,1)}
+  a:hover .link-arrow,a:focus-visible .link-arrow{transform:translateX(4px)}
+  .profile-copy{transition:background-color .2s,scale .2s}
+  .profile-copy:active{scale:.95}
+  @media(hover:hover) and (pointer:fine){
+    main section .card{position:relative;transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .28s cubic-bezier(.22,1,.36,1),translate .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease}
+    main section .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(ellipse at var(--spot-x,50%) var(--spot-y,50%),rgba(255,255,255,.5),transparent 65%);transition:opacity .28s ease}
+    main section .card.is-tilting{transition:transform .10s linear,translate .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease}
+    main section .card.is-tilting::after{opacity:1}
+  }
+}
+</style>
 </head>
 <body>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
 <header><nav class="wrap" aria-label="Navegación principal"><a class="brand" href="/">gaspy.</a><div class="links"><a href="#proyectos">Proyectos</a><a href="#comunidad">Comunidad</a><a href="#sobre-mi">Sobre mí</a><a href="/canciones">Mi música</a></div><a class="button primary nav-cta" href="https://github.com/TheGaspyGames">GitHub →</a></nav></header>
 <main>
 <div class="hero wrap">
 <div class="hero-copy"><span class="eyebrow">Portafolio personal · Desarrollo y tecnología</span><h1>Hola, soy Gaspy.<br>Me gusta <em>crear.</em></h1><p class="lead">Desarrollador autodidacta. Construyo herramientas para Discord, IA local, automatización y videojuegos. Aprendo experimentando, probando y mejorando mis proyectos con apoyo de IA.</p><div class="actions"><a class="button primary" href="#proyectos">Explorar proyectos</a><a class="button" href="https://github.com/TheGaspyGames">Ver GitHub →</a></div></div>
 <div class="artifacts">
 <div class="artifact"><div class="artifact-title">SentinelCord</div><div class="artifact-row"><span>Protección</span><small>Anti-raid</small></div><div class="artifact-row"><span>Moderación</span><small>Discord</small></div><div class="artifact-row"><span>Datos</span><small>SQLite</small></div></div>
-<div class="avatar-card"><img id="profile-avatar" class="avatar" width="64" height="64" alt="Avatar de Gaspy" src="assets/profile.gif"><strong id="profile-name">Gaspy</strong><span id="profile-handle" class="handle">Discord · the_gaspy_games</span><span id="profile-source" class="profile-source">Perfil personal</span></div>
+<div class="avatar-card"><img id="profile-avatar" class="avatar" width="64" height="64" alt="Avatar de Gaspy" src="assets/profile.gif"><strong id="profile-name">Gaspy</strong><span id="profile-handle" class="handle">Discord · the_gaspy_games</span><span id="profile-source" class="profile-source">Perfil personal</span><button class="profile-copy" type="button">Copiar Discord</button><span class="copy-status" id="profile-copy-status" role="status"></span></div>
 <div class="artifact"><div class="artifact-title">ORDO</div><div class="artifact-row"><span>Consultas</span><small>FAQs</small></div><div class="artifact-row"><span>Pedidos</span><small>Registro</small></div><small>Automatización en desarrollo</small></div>
 <div class="artifact"><div class="artifact-title">LocalAI Doctor</div><div class="mono"><span>$ python doctor.py</span><span>CPU · RAM · GPU</span><span>Diagnóstico local</span></div><small>Vista conceptual de la herramienta</small></div>
 </div>
@@ -151,6 +173,84 @@
     if(el.closest('#musica .music > div') && !el.matches('#musica .music > div')) return;
     observer.observe(el);
   });
+})();
+</script>
+<script id="gaspy-interactions">
+(() => {
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const fine=matchMedia('(hover:hover) and (pointer:fine)');
+  const bar=document.querySelector('.reading-progress span');
+  const nav=[...document.querySelectorAll('.links a[href^="#"]')].map(link=>({link,section:document.getElementById(link.hash.slice(1))})).filter(item=>item.section);
+  const sections=[...document.querySelectorAll('main section[id]')];
+  let frame=0;
+  function updateScroll(){
+    frame=0;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const progress=max>0?Math.max(0,Math.min(1,window.scrollY/max)):0;
+    if(bar)bar.style.transform='scaleX('+progress+')';
+    let active=null;
+    for(const section of sections){
+      if(section.getBoundingClientRect().top<=Math.min(180,window.innerHeight*.28))active=section;
+    }
+    for(const item of nav){
+      if(item.section===active)item.link.setAttribute('aria-current','location');
+      else item.link.removeAttribute('aria-current');
+    }
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(updateScroll);}
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();
+  document.querySelectorAll('main a, header a').forEach(a=>{
+    const node=a.lastChild;
+    if(!node||node.nodeType!==Node.TEXT_NODE)return;
+    const match=node.textContent.match(/^(.*?)([→↗])\s*$/s);
+    if(!match)return;
+    node.textContent=match[1];
+    const arrow=document.createElement('span');arrow.className='link-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent=match[2];a.append(arrow);
+  });
+  const cards=[...document.querySelectorAll('main section .card')];
+  for(const card of cards){
+    let raf=0,point=null,rect=null;
+    function reset(){
+      if(raf)cancelAnimationFrame(raf);raf=0;point=null;rect=null;
+      card.classList.remove('is-tilting');
+      for(const prop of ['--tilt-x','--tilt-y','--spot-x','--spot-y'])card.style.removeProperty(prop);
+    }
+    card.addEventListener('pointerenter',e=>{
+      if(reduced.matches||!fine.matches||e.pointerType!=='mouse')return;
+      rect=card.getBoundingClientRect();
+    });
+    card.addEventListener('pointermove',e=>{
+      if(reduced.matches||!fine.matches||e.pointerType!=='mouse'||card.matches(':focus-within')){reset();return;}
+      if(!rect)rect=card.getBoundingClientRect();
+      point=[e.clientX,e.clientY];
+      if(raf)return;
+      raf=requestAnimationFrame(()=>{
+        raf=0;if(!point||!rect||!rect.width||!rect.height)return;
+        const x=Math.max(0,Math.min(1,(point[0]-rect.left)/rect.width));
+        const y=Math.max(0,Math.min(1,(point[1]-rect.top)/rect.height));
+        card.classList.add('is-tilting');
+        card.style.setProperty('--tilt-x',((.5-y)*5).toFixed(2)+'deg');
+        card.style.setProperty('--tilt-y',((x-.5)*5).toFixed(2)+'deg');
+        card.style.setProperty('--spot-x',(x*100).toFixed(1)+'%');
+        card.style.setProperty('--spot-y',(y*100).toFixed(1)+'%');
+      });
+    },{passive:true});
+    for(const event of ['pointerleave','pointercancel','focusin'])card.addEventListener(event,reset);
+    reduced.addEventListener?.('change',reset);fine.addEventListener?.('change',reset);
+    addEventListener('scroll',reset,{passive:true});
+  }
+  const copy=document.querySelector('.profile-copy');
+  const status=document.getElementById('profile-copy-status');
+  if(copy&&status){
+    if(!navigator.clipboard?.writeText){copy.hidden=true;return;}
+    let timer=0;
+    copy.addEventListener('click',async()=>{
+      const handle=document.getElementById('profile-handle').textContent.replace(/^Discord\s*·\s*/,'').trim();
+      try{await navigator.clipboard.writeText(handle);copy.textContent='✓ Copiado';status.textContent='Usuario de Discord copiado.';}
+      catch{copy.textContent='No se pudo copiar';status.textContent='No se pudo copiar el usuario.';}
+      clearTimeout(timer);timer=setTimeout(()=>{copy.textContent='Copiar Discord';status.textContent='';},2200);
+    });
+  }
 })();
 </script>
 </body>
