@@ -1,257 +1,274 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Gaspy — proyectos de software, automatización, seguridad de comunidades e IA local.">
-<meta name="theme-color" content="#ffffff">
-<meta name="discord-profile-endpoint" content="">
-<title>Gaspy · Desarrollo y proyectos</title>
-<link rel="icon" href="assets/profile.gif">
-<link rel="stylesheet" href="portfolio.css">
-<style>
-.community-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
-.community-grid .community{padding:28px;overflow-wrap:anywhere}
-.community-grid .community .button{max-width:100%;text-align:center}
-@media(max-width:900px){.community-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.community-grid{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style id="portfolio-motion">
-@media(prefers-reduced-motion:no-preference){
-  @keyframes gaspy-enter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
-  header nav{animation:gaspy-enter .55s cubic-bezier(.22,1,.36,1) backwards}
-  .hero-copy>.eyebrow,.hero-copy>h1,.hero-copy>.lead,.hero-copy>.actions{animation:gaspy-enter .75s cubic-bezier(.22,1,.36,1) backwards}
-  .hero-copy>h1{animation-delay:90ms}
-  .hero-copy>.lead{animation-delay:180ms}
-  .hero-copy>.actions{animation-delay:270ms}
-  .artifacts>*{animation:gaspy-enter .75s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(320ms + var(--motion-index,0)*90ms)}
-  .artifacts>:nth-child(2){--motion-index:1}
-  .artifacts>:nth-child(3){--motion-index:2}
-  .artifacts>:nth-child(4){--motion-index:3}
-  .card,.artifact,.avatar-card{transition:translate .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease}
-  .button{transition:background-color .2s,color .2s,scale .2s}
-  .button:active{scale:.96}
-  .links a{position:relative}
-  .links a::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:currentColor;scale:0 1;transform-origin:left;transition:scale .25s ease}
-  .links a:hover::after,.links a:focus-visible::after{scale:1 1}
-  @media(hover:hover) and (pointer:fine){
-    .card:hover,.artifact:hover,.avatar-card:hover{translate:0 -5px;box-shadow:var(--shadow-artifact)}
-    .button:hover{scale:1.035}
-    .button:active{scale:.96}
-  }
-}
-</style>
-<style id="personal-section-styles">
-.personal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.personal-grid .card{overflow-wrap:anywhere}
-.personal-grid .stack{margin-bottom:12px}
-.personal-grid .card a{margin-top:auto}
-@media(max-width:900px){.personal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.personal-grid{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style id="gaspy-microinteractions">
-.reading-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;pointer-events:none;background:transparent}
-.reading-progress span{display:block;width:100%;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
-.links a[aria-current="location"]::after{scale:1 1}
-.link-arrow{display:inline-block}
-.profile-copy{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;margin-top:4px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:12px;cursor:pointer;max-width:100%;text-align:left}
-.profile-copy:hover{background:var(--color-mist-gray)}
-.copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(prefers-reduced-motion:no-preference){
-  .link-arrow{transition:transform .24s cubic-bezier(.22,1,.36,1)}
-  a:hover .link-arrow,a:focus-visible .link-arrow{transform:translateX(4px)}
-  .profile-copy{transition:background-color .2s,scale .2s}
-  .profile-copy:active{scale:.95}
-  @media(hover:hover) and (pointer:fine){
-    main section .card{position:relative;transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .28s cubic-bezier(.22,1,.36,1),translate .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease}
-    main section .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(ellipse at var(--spot-x,50%) var(--spot-y,50%),rgba(255,255,255,.5),transparent 65%);transition:opacity .28s ease}
-    main section .card.is-tilting{transition:transform .10s linear,translate .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease}
-    main section .card.is-tilting::after{opacity:1}
-  }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Soy Gaspy. Hago bots para Discord, herramientas de IA local y shaders para Minecraft. Conoce mis proyectos, mis comunidades y mi laboratorio musical.">
+  <meta name="theme-color" content="#fffdf8">
+  <meta name="discord-profile-endpoint" content="">
+  <title>Gaspy · Proyectos, código y música</title>
+  <link rel="canonical" href="https://thegaspygames.github.io/">
+  <link rel="icon" href="assets/gaspy.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
 </head>
-<body>
-<div class="reading-progress" aria-hidden="true"><span></span></div>
-<header><nav class="wrap" aria-label="Navegación principal"><a class="brand" href="/">gaspy.</a><div class="links"><a href="#proyectos">Proyectos</a><a href="#comunidad">Comunidad</a><a href="#sobre-mi">Sobre mí</a><a href="/canciones">Mi música</a></div><a class="button primary nav-cta" href="https://github.com/TheGaspyGames">GitHub →</a></nav></header>
-<main>
-<div class="hero wrap">
-<div class="hero-copy"><span class="eyebrow">Portafolio personal · Desarrollo y tecnología</span><h1>Hola, soy Gaspy.<br>Me gusta <em>crear.</em></h1><p class="lead">Desarrollador autodidacta. Construyo herramientas para Discord, IA local, automatización y videojuegos. Aprendo experimentando, probando y mejorando mis proyectos con apoyo de IA.</p><div class="actions"><a class="button primary" href="#proyectos">Explorar proyectos</a><a class="button" href="https://github.com/TheGaspyGames">Ver GitHub →</a></div></div>
-<div class="artifacts">
-<div class="artifact"><div class="artifact-title">SentinelCord</div><div class="artifact-row"><span>Protección</span><small>Anti-raid</small></div><div class="artifact-row"><span>Moderación</span><small>Discord</small></div><div class="artifact-row"><span>Datos</span><small>SQLite</small></div></div>
-<div class="avatar-card"><img id="profile-avatar" class="avatar" width="64" height="64" alt="Avatar de Gaspy" src="assets/profile.gif"><strong id="profile-name">Gaspy</strong><span id="profile-handle" class="handle">Discord · the_gaspy_games</span><span id="profile-source" class="profile-source">Perfil personal</span><button class="profile-copy" type="button">Copiar Discord</button><span class="copy-status" id="profile-copy-status" role="status"></span></div>
-<div class="artifact"><div class="artifact-title">ORDO</div><div class="artifact-row"><span>Consultas</span><small>FAQs</small></div><div class="artifact-row"><span>Pedidos</span><small>Registro</small></div><small>Automatización en desarrollo</small></div>
-<div class="artifact"><div class="artifact-title">LocalAI Doctor</div><div class="mono"><span>$ python doctor.py</span><span>CPU · RAM · GPU</span><span>Diagnóstico local</span></div><small>Vista conceptual de la herramienta</small></div>
-</div>
-</div>
-<section id="proyectos" class="fog"><div class="wrap"><span class="eyebrow">Lo que construyo</span><h2>Proyectos destacados</h2><p class="section-intro">Software propio, herramientas experimentales y proyectos en desarrollo. Cada proyecto explora una forma distinta de resolver problemas con tecnología.</p>
-<div class="grid">
-<article class="card"><span class="tag">Discord · Seguridad</span><h3>SentinelCord</h3><p>Bot en español con protección anti-raid y anti-nuke, cuarentena de bots, moderación y respaldos. Diseñado para ejecutarse en infraestructura propia.</p><div class="stack"><span>Node.js</span><span>Discord.js</span><span>SQLite</span></div><span class="tag">Código cerrado · Repositorio privado</span><a class="button" href="https://sentinelcord.tail0ef48c.ts.net/inicio" target="_blank" rel="noopener noreferrer">Visitar SentinelCord ↗</a></article>
-<article class="card"><span class="tag">IA local · Herramientas</span><h3>LocalAI Doctor</h3><p>CLI de diagnóstico de solo lectura para conocer el hardware, estimar requisitos de memoria y orientar la ejecución de modelos locales. Incluye informes en español e inglés.</p><div class="stack"><span>Python</span><span>CLI</span><span>Hardware</span></div><a href="https://github.com/TheGaspyGames/localai-doctor">Ver repositorio →</a></article>
-<article class="card"><span class="tag">Automatización · En desarrollo</span><h3>ORDO</h3><p>Proyecto de automatización empresarial orientado a gestionar consultas frecuentes, organizar pedidos y reducir tareas repetitivas en pequeños negocios.</p><div class="stack"><span>Python</span><span>Flask</span><span>SQLite</span></div></article>
-<article class="card"><span class="tag">Gráficos · Experimental</span><h3>LUMORA</h3><p>Shaderpack experimental para Minecraft con perfiles gráficos y un enfoque en equilibrar calidad visual y rendimiento, incluso en hardware modesto.</p><div class="stack"><span>GLSL</span><span>Iris</span><span>Sodium</span></div></article>
-</div></div></section>
-<section id="comunidad"><div class="wrap">
-<div><span class="eyebrow">Discord</span><h2>Construir comunidad.</h2><p class="section-intro">Mi experiencia en comunidades online me inspira a crear herramientas útiles para sus equipos de moderación.</p></div>
-<div class="grid community-grid">
-<article class="card community"><img src="data:image/webp;base64,UklGRqwFAABXRUJQVlA4IKAFAACQGQCdASpQAFAAPqlGnkumIyKhqlQMOMAVCWYAnTL7RFfaeb5bW32HsiAbg3njdNu3oe0Z0L8BQtnwNmL8LdLRNP8nP1rwOWF9FaLRklBz4xcxSoGbuzxTW6b1Bt+3E45SBRseRkUmhCK3bB2gwZLBTuxnbarbt0zeIcPebiXKWL8wSslpUuVDCkS4mtJBDDTJpx/3Riz+jbHK+SbYGpwY/JL5DP25VOdcHkXlONk5ZvuOzjEGly/JPvJGJmqPpIaPp1oF5T2E32Df8Shm0gH2RkxgJAAA/vi0moL0Nx+rqagNfoTQlIemMtQObbP7gzP9UJm1lq5D7SeD17io71I2hRmARZIpW0AW6+b0RdIYyDX7mEa45FcrCwUvZ2foSswonEq6yVSTw3si2m6FmMwMlpOVYynNdY+zRgfqxW8bLxV57v0zJ3kqksZsIucFVTk5GlpLT5k9LYz0goPS/cjxzeLFHDsaCqY5OBFpcQ3/Fve6ZNAL7R2FEJBqRwJCZnNAH1B6uzm2Ik7yNI69bK5W/5DJ6nn9PnshC4r7/ll7Wd9ZEn4JVKkQpwtb5NlaR//t2vbU6UnRaBgHJXIW76qQbRmFV8cRx9I51NHaqndzBgYXUKLR/3FhzdeBm357b1E/RFWFQR2KyF5DHRNgtQ41phEbwQjCpmXeVW+CPmG9FoljKeJUmLKg+r7QFPskedhIBBF4WVNxqvj9d38D9XZtoBAkyq4xn/IkWHO7jhNjdI9susoqf/Kty88MPDVzNN8U5UY6gUu6+xbSsWo/iWoAIlT4sxjCoWr0Vs6i7MAuS766VE870+celzLCjY4W0XvED+QgOLpgdl/132PaQQDFDIsiCpGL071cNAlKJQ2ULhAILJDGnrBhvPB8lF40SFw7QyN+sFLUYLSzP3zvlW5iUIxYhWmOH8QnjypUVJ0soJAWgKseZnia0yYAmwLgUtqgaqtkTE84/yNAqZ1Yzg5Qw0XvMtZ7K5gHWclAr90L/ZTf7Dw1/06S86qT5gxm8SRoSpnRb4egXahWXRDUTg3gw1zf9y/ZveBgRivAOMM3BvFmIzZf2MMOpXyMlX/z0o5mP8TulUSjqmK8n5FpPfgZFAushdFqLwQdqclJSaknzZTf1XGZiWwYv3WRKd4c9PLO4O17UdhOrxCyn3V6DpYkJ+71svOaehOY/yuA/5+l48YUgphnHh76RwysbU+bzFcI7DvMztK7CHOQzuu59AfjzkfAROFt4WByetAzOv3Jjr5L/NiwW3qQqn2oJZ/eETaBLYMc1PvEXoKxJjWOWU3hSI4G3JHq9DcixYFrQmtQA3wbETLERbVySQ1FzRazvQyp0lcCHjfWEsDTpXyyqtEleubOaIR/YA+onB/SPn48tIyZuVyWtkZOEW4YLXgow7dkbkQzcdS/2ThRnvnEk16P5o6ouxE/KC4Qi0ZXvR0fTTPVsONUTMtXrFn7dSDjACfwWBpisbvZ++hX1J+FVN2VNnH1nL+9jxbP3d+zUv6kHpEQYCUCVV06y94/S6eEHPwGGOZdgQe6Y+b/wURwlWWQZ+5upLRRB9d+eJVNlrFCioJcdh8dTZFgrzspGsB4K6qoI7OR6fkTcuyX1OVUVzy9+DQbMlzHs9q3fN4A/NEGHJBWnbrqdEsubWqlhf5A6UccCp/GFczniTWSNafZ6YcdHeT853SeLWNRPp2a0UEPW6gKMgJty6GrxrBD7JqRVhwfbce6Io4n1FQ7apsuGPJEyleCeK5HKOrWbgaqOXXHrxSrgA86hOqBZm8WjwyOy44XqoIpmm4Zo7sZfduMY6SG24Cv2WC8jiAS2RFfOGMH21rYBVIgjV6Jnh3Rd+9N4BQsYGm3FkOW5jOo75FtM1v7ZjlpF6G1DKAaZNYda0mtyBUyvi0g+d4tqm9fRpuAAAA=" alt="Icono de Los Bugs De Marcos" width="80" height="80" style="object-fit:cover;border-radius:16px;margin-bottom:20px"><span class="tag">Co-owner · Comunidad actual</span><h3>Los Bugs De Marcos</h3><p>Soy copropietario de esta comunidad de Discord.</p><a class="button" href="https://discord.gg/7QJbfVGFbm" target="_blank" rel="noopener noreferrer">Unirse a LBDM ↗</a></article>
-<article class="card community"><img src="assets/bitsonic.png" alt="Icono de El BitSonico Community" width="80" height="80" loading="lazy" decoding="async" style="object-fit:cover;border-radius:16px;margin-bottom:20px"><span class="tag">Manager · Developer</span><h3>El BitSonico Community</h3><p>Configuración de bots y soporte técnico. He participado como manager y desarrollador.</p><a class="button" href="https://discord.gg/kYpcsXu3gP" target="_blank" rel="noopener noreferrer">Unirse a Bitsonic ↗</a></article>
-<article class="card community"><span class="tag">Comunidad de Discord</span><h3>La cueva de ꧁1𝖒𝖐𝖔𝖉0꧂</h3><p>Otra comunidad de Discord que quiero destacar.</p><a class="button" href="https://discord.gg/hGeBdUxYKx" target="_blank" rel="noopener noreferrer">Unirse al servidor ↗</a></article>
-</div></div></section>
-<section id="musica" class="fog"><div class="wrap music"><div><span class="eyebrow">Laboratorio musical</span><h2>La música también importa.</h2><p>Vocaloid, J-pop, Rachie, DECO*27, Hatsune Miku, Kasane Teto, Ado y clásicos de los 2010 forman parte de lo que escucho. En mi laboratorio musical comparto canciones generadas mediante inteligencia artificial generativa.</p></div><a class="button" href="/canciones">Mi música →</a></div></section>
-<section id="sobre-mi"><div class="wrap">
-<span class="eyebrow">Un poco más sobre mí</span>
-<h2>Fuera del código.</h2>
-<p class="section-intro">No todo lo que hago tiene que acabar en un repositorio. Cuando no estoy desarrollando algo, probablemente estoy escuchando música, jugando o probando alguna cosa nueva.</p>
-<div class="grid personal-grid">
-<article class="card"><span class="tag">Lo que escucho</span><h3>Vocaloid, J-pop y electrónica.</h3><p>Rachie es una de mis artistas favoritas. Escucho mucho a DECO*27, Hatsune Miku, Kasane Teto y Ado. También me gustan los clásicos de la electrónica de los 2010; «Levels», de Avicii, es una de esas canciones a las que siempre vuelvo.</p><div class="stack"><span>Rachie</span><span>Vocaloid</span><span>Avicii</span></div><a href="/canciones/">Explorar mi laboratorio musical →</a></article>
-<article class="card"><span class="tag">Videojuegos</span><h3>Jugar y experimentar.</h3><p>Me gustan Minecraft, Fortnite y GTA V. En Minecraft disfruto tanto jugando como experimentando con shaders y rendimiento; de ahí salió LUMORA. En Fortnite prefiero las partidas sin construcción.</p><div class="stack"><span>Minecraft</span><span>Fortnite</span><span>GTA V</span></div></article>
-<article class="card"><span class="tag">Curiosidad tecnológica</span><h3>Probar cosas nuevas.</h3><p>Me entretiene probar modelos de IA local, comparar el rendimiento del hardware y entender cómo funcionan las aplicaciones. Muchas veces empiezo un proyecto simplemente porque quiero saber si puedo hacerlo.</p><div class="stack"><span>IA local</span><span>Hardware</span><span>Software</span></div></article>
-</div></div></section>
-<section id="contacto" class="fog"><div class="wrap"><h2>Siempre aprendiendo.</h2><p class="section-intro">Explora mis proyectos y contribuciones en GitHub. Mi alias de Discord está en la tarjeta de perfil.</p><a href="https://github.com/TheGaspyGames">Ver mi perfil de GitHub →</a></div></section>
-</main>
-<footer><div class="wrap footer-inner"><span>Gaspy · Portafolio personal</span><span>Actualizado en diciembre de 2026</span></div></footer>
-<script>
-'use strict';
-(function(){
-  const endpoint=document.querySelector('meta[name="discord-profile-endpoint"]').content.trim();
-  if(!endpoint)return;
-  let url;
-  try{url=new URL(endpoint);if(url.protocol!=='https:'||url.username||url.password)return;}catch{return;}
-  const avatar=document.getElementById('profile-avatar');
-  const fallback=avatar.getAttribute('src');
-  const source=document.getElementById('profile-source');
-  let applied=fallback, running=false;
-  async function syncProfile(){
-    if(running||document.hidden)return;
-    running=true;
-    try{
-      const res=await fetch(url,{signal:AbortSignal.timeout(5000),credentials:'omit',cache:'no-store',redirect:'error'});
-      if(!res.ok)return;
-      const profile=await res.json();
-      if(typeof profile.username!=='string'||!profile.username||profile.username.length>80)return;
-      document.getElementById('profile-handle').textContent='Discord · '+profile.username;
-      document.getElementById('profile-name').textContent=typeof profile.displayName==='string'&&profile.displayName.trim()&&profile.displayName.length<=80?profile.displayName:profile.username;
-      let next=fallback;
-      if(typeof profile.avatarUrl==='string'){
-        try{
-          const candidate=new URL(profile.avatarUrl);
-          if(candidate.protocol==='https:'&&candidate.hostname==='cdn.discordapp.com'&&!candidate.username&&!candidate.password&&/^\/(avatars\/\d{17,20}\/(?:a_)?[0-9a-f]{32}\.(?:webp|gif|png)|embed\/avatars\/[0-5]\.png)$/.test(candidate.pathname))next=candidate.href;
-        }catch{}
-      }
-      if(next!==applied){
-        const image=new Image();
-        image.referrerPolicy='no-referrer';
-        image.onload=()=>{if(applied===next){avatar.src=next;}};
-        image.onerror=()=>{if(applied===next){applied=avatar.getAttribute('src')||fallback;}};
-        applied=next;
-        image.src=next;
-      }
-      source.textContent='Sincronizado con Discord';
-    }catch{ /* conservar el último perfil válido */ }
-    finally{running=false;}
-  }
-  syncProfile();
-  setInterval(syncProfile,10000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncProfile();});
-})();
-</script>
-<script id="portfolio-reveal">
-(() => {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(({target,isIntersecting}) => {
-      if (!isIntersecting) return;
-      observer.unobserve(target);
-      if (motion.matches || target.matches(':focus-within')) return;
-      const delay = target.classList.contains('card') ? Math.min(Array.from(target.parentElement.children).indexOf(target),3)*65 : 0;
-      target.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:620,delay,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
-    });
-  },{threshold:.06});
-  document.querySelectorAll('main section h2, main section .section-intro, main section .card, #musica .music > div, #musica .button, #contacto .wrap > a').forEach(el => {
-    if(el.closest('#musica .music > div') && !el.matches('#musica .music > div')) return;
-    observer.observe(el);
-  });
-})();
-</script>
-<script id="gaspy-interactions">
-(() => {
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const fine=matchMedia('(hover:hover) and (pointer:fine)');
-  const bar=document.querySelector('.reading-progress span');
-  const nav=[...document.querySelectorAll('.links a[href^="#"]')].map(link=>({link,section:document.getElementById(link.hash.slice(1))})).filter(item=>item.section);
-  const sections=[...document.querySelectorAll('main section[id]')];
-  let frame=0;
-  function updateScroll(){
-    frame=0;
-    const max=document.documentElement.scrollHeight-window.innerHeight;
-    const progress=max>0?Math.max(0,Math.min(1,window.scrollY/max)):0;
-    if(bar)bar.style.transform='scaleX('+progress+')';
-    let active=null;
-    for(const section of sections){
-      if(section.getBoundingClientRect().top<=Math.min(180,window.innerHeight*.28))active=section;
-    }
-    for(const item of nav){
-      if(item.section===active)item.link.setAttribute('aria-current','location');
-      else item.link.removeAttribute('aria-current');
-    }
-  }
-  function schedule(){if(!frame)frame=requestAnimationFrame(updateScroll);}
-  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();
-  document.querySelectorAll('main a, header a').forEach(a=>{
-    const node=a.lastChild;
-    if(!node||node.nodeType!==Node.TEXT_NODE)return;
-    const match=node.textContent.match(/^(.*?)([→↗])\s*$/s);
-    if(!match)return;
-    node.textContent=match[1];
-    const arrow=document.createElement('span');arrow.className='link-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent=match[2];a.append(arrow);
-  });
-  const cards=[...document.querySelectorAll('main section .card')];
-  for(const card of cards){
-    let raf=0,point=null,rect=null;
-    function reset(){
-      if(raf)cancelAnimationFrame(raf);raf=0;point=null;rect=null;
-      card.classList.remove('is-tilting');
-      for(const prop of ['--tilt-x','--tilt-y','--spot-x','--spot-y'])card.style.removeProperty(prop);
-    }
-    card.addEventListener('pointerenter',e=>{
-      if(reduced.matches||!fine.matches||e.pointerType!=='mouse')return;
-      rect=card.getBoundingClientRect();
-    });
-    card.addEventListener('pointermove',e=>{
-      if(reduced.matches||!fine.matches||e.pointerType!=='mouse'||card.matches(':focus-within')){reset();return;}
-      if(!rect)rect=card.getBoundingClientRect();
-      point=[e.clientX,e.clientY];
-      if(raf)return;
-      raf=requestAnimationFrame(()=>{
-        raf=0;if(!point||!rect||!rect.width||!rect.height)return;
-        const x=Math.max(0,Math.min(1,(point[0]-rect.left)/rect.width));
-        const y=Math.max(0,Math.min(1,(point[1]-rect.top)/rect.height));
-        card.classList.add('is-tilting');
-        card.style.setProperty('--tilt-x',((.5-y)*5).toFixed(2)+'deg');
-        card.style.setProperty('--tilt-y',((x-.5)*5).toFixed(2)+'deg');
-        card.style.setProperty('--spot-x',(x*100).toFixed(1)+'%');
-        card.style.setProperty('--spot-y',(y*100).toFixed(1)+'%');
-      });
-    },{passive:true});
-    for(const event of ['pointerleave','pointercancel','focusin'])card.addEventListener(event,reset);
-    reduced.addEventListener?.('change',reset);fine.addEventListener?.('change',reset);
-    addEventListener('scroll',reset,{passive:true});
-  }
-  const copy=document.querySelector('.profile-copy');
-  const status=document.getElementById('profile-copy-status');
-  if(copy&&status){
-    if(!navigator.clipboard?.writeText){copy.hidden=true;return;}
-    let timer=0;
-    copy.addEventListener('click',async()=>{
-      const handle=document.getElementById('profile-handle').textContent.replace(/^Discord\s*·\s*/,'').trim();
-      try{await navigator.clipboard.writeText(handle);copy.textContent='✓ Copiado';status.textContent='Usuario de Discord copiado.';}
-      catch{copy.textContent='No se pudo copiar';status.textContent='No se pudo copiar el usuario.';}
-      clearTimeout(timer);timer=setTimeout(()=>{copy.textContent='Copiar Discord';status.textContent='';},2200);
-    });
-  }
-})();
-</script>
+<body id="inicio">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="13" rx="2.5"/><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v.5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8A11.5 11.5 0 0 0 8.36 23.2c.58.1.79-.25.79-.56v-2.16c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.76 1.2 1.76 1.2 1.02 1.76 2.69 1.25 3.34.96.11-.74.4-1.25.73-1.54-2.56-.29-5.26-1.29-5.26-5.7 0-1.26.45-2.3 1.2-3.1-.12-.29-.52-1.46.11-3.06 0 0 .98-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.5 3.18-1.18 3.18-1.18.63 1.6.23 2.77.11 3.06a4.45 4.45 0 0 1 1.2 3.1c0 4.42-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.16c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+  </svg>
+  <header>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <nav class="wrap" aria-label="Principal">
+      <a class="brand" href="#inicio" aria-label="Gaspy, volver al inicio">gaspy<span>.</span></a>
+      <button class="toggle" type="button" aria-controls="links" aria-expanded="false" hidden>
+        Menú <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+      <div class="links" id="links">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#comunidad">Comunidad</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="/canciones/">Mi música <svg class="icon mini" aria-hidden="true"><use href="#diagonal"/></svg></a>
+      </div>
+      <a class="button github" href="https://github.com/TheGaspyGames"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+    </nav>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <div class="hero wrap">
+      <div class="hero-copy">
+        <div class="byline">
+          <picture>
+            <source srcset="assets/avatar.webp" media="(prefers-reduced-motion: reduce)">
+            <img id="profile-avatar" width="44" height="44" alt="" src="assets/avatar-motion.webp" fetchpriority="high">
+          </picture>
+          <span>Desarrollador autodidacta</span>
+        </div>
+        <h1>Hola, soy Gaspy.<br>Me gusta <em>crear.<svg aria-hidden="true" viewBox="0 0 208 21" preserveAspectRatio="none"><path d="M5 15Q85-2 203 9Q114 7 53 18" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
+        <p class="lead">Hago bots para Discord, pruebo modelos de IA en mi PC y a veces termino ajustando las sombras de Minecraft en vez de jugar.</p>
+        <div class="actions">
+          <a class="button primary" href="#proyectos">Ver proyectos <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button quiet" href="#contacto">Contacto <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="desk" role="group" aria-label="Pantalla de mi computador">
+        <div class="switcher">
+          <label title="Carita"><input type="radio" name="display" value="face" aria-label="Carita de píxeles" checked><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="6"/><path d="M8 8v1m8-1v1M8 14q4 5 8 0"/></svg></label>
+          <label title="Código"><input type="radio" name="display" value="code" aria-label="Terminal de código"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg></label>
+          <label title="Música"><input type="radio" name="display" value="music" aria-label="Ecualizador musical"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2m4-6v10m5-14v18m5-14v10m4-6v2"/></svg></label>
+        </div>
+        <svg class="computer" viewBox="0 0 560 434" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke="#20201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+              <circle cx="3.5" cy="3.5" r="1" fill="#473a2b" opacity=".29" stroke="none"/>
+            </pattern>
+            <pattern id="scanlines" width="2" height="5" patternUnits="userSpaceOnUse">
+              <path d="M0 0h2" stroke="#000" opacity=".16" stroke-width="2"/>
+            </pattern>
+            <path id="screen" d="M140 95Q240 83 341 95Q358 97 360 114Q368 175 360 231Q358 247 342 249Q238 261 140 249Q124 247 122 230Q114 172 122 113Q124 97 140 95Z"/>
+            <path id="spark" d="M0-23Q3-3 19 0Q3 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+            <path id="vent" d="M0 0v29"/>
+            <path id="key" d="M0 0h13"/>
+          </defs>
+          <ellipse cx="289" cy="355" rx="224" ry="24" stroke="none" fill="#e9e4d9"/>
+          <path d="M42 349h93m305 0h76m11 0h11M59 359h12" stroke-width="3"/>
+          <use href="#spark" transform="translate(54 118) scale(.92)" fill="#ff9668"/>
+          <use href="#spark" transform="translate(71 70) scale(.48)" fill="#fffdf8" stroke-width="6"/>
+          <use href="#spark" transform="translate(516 245) scale(.87)" fill="#f5cb56"/>
+          <path d="M504 53v38c-2 13-24 12-22 1q1-9 16-9V48l40-10v36c0 12-21 13-21 3 0-6 7-9 15-9V47Z" fill="#242523" stroke-width="2" class="note"/>
+          <path d="M45 193l16-12m-11-9-15-9m29 3-4-17" stroke-width="3.5"/>
+          <!-- Gabinete y base -->
+          <g transform="rotate(-3 270 203)">
+            <path d="M132 300h302v38q0 9-9 9H155q-10 0-10-9Z" fill="#aa917e"/>
+            <path d="M153 75 218 41q9-4 24-4h176q29 0 36 26l19 87v121q0 17-16 27l-62 32H151Z" fill="#d8b094"/>
+            <path d="M165 77 218 41q9-4 24-4h176q18 0 27 10l-56 36Z" fill="#fff1d7" stroke="none"/>
+            <path d="M164 77 220 42q8-5 22-5h175q20 0 29 11L390 81" stroke-width="3.5"/>
+            <path d="M390 81 446 49l20 103 2 116q0 15-13 23l-51 29Z" fill="url(#dots)" stroke="none"/>
+            <rect x="90" y="56" width="309" height="274" rx="28" fill="#f7dfc1"/>
+            <path d="M99 134V88q0-23 24-23h246q18 0 21 18" stroke="#fff7e8" stroke-width="9"/>
+            <path d="M98 292q0 29 25 29h245q22 0 22-24" stroke="#e8c4a9" stroke-width="9"/>
+            <rect x="108" y="77" width="270" height="192" rx="29" fill="#b49479" stroke-width="3"/>
+            <path d="m115 253 14-16h226l15 17q-5 10-21 11H138q-16 0-23-12" fill="#fff2db" stroke="none"/>
+            <use href="#screen" fill="#202a2b"/>
+            <path d="M134 143q0-28 6-31t43-7" stroke="#465351" stroke-width="6"/>
+            <g stroke="none">
+              <g class="pixels">
+                <g class="blink" fill="#8aead9">
+                  <path d="M180 139h22v36h-22zM280 139h22v36h-22z"/>
+                  <path fill="#e6fff8" d="M180 139h7v8h-7zM280 139h7v8h-7z"/>
+                </g>
+                <path fill="#8aead9" d="M209 193h13v10h37v-10h13v11h-10v10h-42v-10h-11z"/>
+                <path fill="#ff936f" d="M156 184h27v10h-27zM299 184h27v10h-27z"/>
+              </g>
+              <g class="terminal">
+                <path stroke="#8aead9" stroke-width="7" d="m161 136 16 14-16 14m35-14h41m-76 40h80m13 0h33"/>
+                <path stroke="#f8b074" stroke-width="7" d="M254 150h36m14 0h11m-14 40h21"/>
+                <path fill="#8aead9" class="cursor" d="M158 212h14v8h-14z"/>
+              </g>
+              <g class="equalizer" fill="#8aead9">
+                <path d="M160 175h11v35h-11z"/><path d="M179 155h11v55h-11z"/>
+                <path d="M198 131h11v79h-11z"/><path d="M217 166h11v44h-11z"/>
+                <path d="M236 145h11v65h-11z"/><path d="M255 121h11v89h-11z"/>
+                <path d="M274 136h11v74h-11z"/><path d="M293 158h11v52h-11z"/>
+                <path d="M312 180h11v30h-11z"/>
+              </g>
+            </g>
+            <use href="#screen" fill="url(#scanlines)" stroke="none"/>
+            <rect x="116" y="285" width="44" height="22" rx="5" fill="#ff985f" stroke-width="3"/>
+            <path d="M129 296h18" stroke-width="3"/>
+            <circle r="5" cx="179" cy="296" fill="#77dcca" stroke-width="2.5"/>
+            <rect x="248" y="289" width="123" height="10" rx="5" fill="#453b32" stroke-width="3"/>
+            <path d="M347 309h18m-104 0h6" stroke-width="3"/>
+            <g transform="translate(418 243) skewY(-29)" stroke-width="4.5">
+              <use href="#vent"/><use href="#vent" x="8"/><use href="#vent" x="16"/><use href="#vent" x="24"/><use href="#vent" x="32"/><use href="#vent" x="40"/>
+            </g>
+            <!-- Audífonos -->
+            <path d="M324 55C343 1 416-10 455 48Q477 80 466 134L446 128C468 23 375 1 346 55Z" fill="#2b3436"/>
+            <path d="M339 40Q385-16 437 43" stroke="#697273" stroke-width="5"/>
+            <path d="m449 94 20 4-6 38-19-5Z" fill="#ffc276" stroke-width="3"/>
+            <g transform="rotate(15 442 159)">
+              <rect x="397" y="108" width="66" height="99" rx="28" fill="#272e31"/>
+              <path d="M412 125q-8 7-8 25v29" stroke="#6d7373" stroke-width="4"/>
+              <rect x="420" y="110" width="65" height="96" rx="28" fill="#fa9160"/>
+              <rect x="433" y="119" width="51" height="78" rx="24" fill="#ffb275" stroke-width="3"/>
+              <path d="M449 134q-7 5-7 14" stroke="#fff1cc" stroke-width="4"/>
+              <path d="m453 154 12 7-12 7Z" fill="#20201e" stroke-width="2"/>
+            </g>
+          </g>
+          <!-- Cable, mouse y teclado -->
+          <path d="M460 198c-14 49 85 70 39 100-37 24-32-39-3-9 48 49-60 50-96 51"/>
+          <path d="M434 344q6-34 46-24 24 7 23 26 0 10-32 11-40 0-37-13Z" fill="#f7dfc1"/>
+          <path d="M437 336q30-8 64 4m-31-8 4-12" stroke-width="3"/>
+          <path d="m50 358 27-35 271-9 57 34v14L61 384q-14 0-11-26Z" fill="#c8a28a"/>
+          <path d="m50 358 25-38q3-4 10-4l264-7q6 0 11 4l45 35-344 19q-14-1-11-9Z" fill="#ffe6c9"/>
+          <g transform="translate(94 328) rotate(-2.15)" stroke-width="6">
+            <use href="#key"/><use href="#key" x="23"/><use href="#key" x="46"/><use href="#key" x="69"/><use href="#key" x="92"/><use href="#key" x="115"/><use href="#key" x="138"/><use href="#key" x="161"/><use href="#key" x="184"/><use href="#key" x="207"/><path d="M230 0h23" stroke="#c05230"/>
+            <path d="M-9 11H17m12 0h13m10 0h13m10 0h13m10 0h13m10 0h13m10 0h13m10 0h13m10 0h13m10 0h13m11 0h26"/>
+            <path d="M-16 23H4m11 0h16m11 0h13m14 0h103m13 0h14m13 0h14m12 0h16m12 0h14"/>
+          </g>
+          <path d="M22 380h15m371-4h16" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+    <section id="proyectos" class="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="projects-title">Proyectos<span>.</span></h2>
+          <a class="text-link" href="https://github.com/TheGaspyGames">Mi GitHub <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+        <div class="projects-list">
+          <article class="project" id="sentinelcord">
+            <div class="symbol mint" aria-hidden="true">
+              <svg viewBox="0 0 44 44"><path d="M22 3c6 5 12 6 17 7v10q0 12-17 21Q5 32 5 20V10q8-1 17-7Z"/><path d="m14 21 6 6 11-12"/></svg>
+            </div>
+            <div class="summary">
+              <h3>SentinelCord</h3>
+              <p>Un bot de Discord en español que frena raids, pone bots en cuarentena y permite restaurar un servidor desde un respaldo.</p>
+              <ul class="stack"><li>Node.js</li><li>Discord.js</li><li>SQLite</li><li>Código privado</li></ul>
+            </div>
+            <a class="text-link" href="https://sentinelcord.tail0ef48c.ts.net/inicio" target="_blank" rel="noopener noreferrer" aria-label="Visitar web de SentinelCord en otra pestaña">Visitar web <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          </article>
+          <article class="project" id="localai-doctor">
+            <div class="symbol peach" aria-hidden="true">
+              <svg viewBox="0 0 44 44"><rect x="3" y="6" width="38" height="32" rx="6"/><path d="m11 16 7 6-7 6m13 0h9"/></svg>
+            </div>
+            <div class="summary">
+              <h3>LocalAI Doctor</h3>
+              <p>¿Cabe ese modelo de IA en tu PC? Esta herramienta revisa tu hardware y estima la memoria necesaria sin cambiar la configuración del equipo.</p>
+              <ul class="stack"><li>Python</li><li>Terminal</li><li>Informes en español e inglés</li></ul>
+            </div>
+            <a class="text-link" href="https://github.com/TheGaspyGames/localai-doctor" aria-label="Ver código de LocalAI Doctor en GitHub">Ver código <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          </article>
+          <article class="project" id="ordo">
+            <div class="symbol butter" aria-hidden="true">
+              <svg viewBox="0 0 44 44"><rect x="8" y="6" width="28" height="34" rx="5"/><rect x="16" y="3" width="12" height="7" rx="2" fill="var(--butter)"/><path d="m14 20 2 2 4-5m-6 13 2 2 4-5m4-7h6m-6 10h6"/></svg>
+            </div>
+            <div class="summary">
+              <h3>ORDO</h3>
+              <p>Estoy probando cómo ayudar a los negocios chicos a registrar sus pedidos y contestar las preguntas que reciben todos los días.</p>
+              <ul class="stack"><li>Python</li><li>Flask</li><li>SQLite</li></ul>
+            </div>
+            <span class="status">En desarrollo</span>
+          </article>
+          <article class="project" id="lumora">
+            <div class="symbol lilac" aria-hidden="true">
+              <svg viewBox="0 0 44 44"><path d="M22 3 40 13v18L22 41 4 31V13Zm0 20L4 13m18 10 18-10M22 23v18M13 8l18 10M13 18 31 8"/></svg>
+            </div>
+            <div class="summary">
+              <h3>LUMORA</h3>
+              <p>Un paquete de shaders para Minecraft. La idea es mejorar la luz y las sombras sin que jugar se convierta en una presentación de diapositivas.</p>
+              <ul class="stack"><li>GLSL</li><li>Iris</li><li>Sodium</li></ul>
+            </div>
+            <span class="status">Experimental</span>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="comunidad" aria-labelledby="community-title">
+      <div class="wrap">
+        <h2 id="community-title">Comunidad<span>.</span></h2>
+        <p class="intro">También he estado al otro lado: configurando bots, dando soporte y moderando servidores de Discord.</p>
+        <div class="communities">
+          <article class="community">
+            <img src="assets/lbdm.webp" width="64" height="64" loading="lazy" decoding="async" alt="">
+            <span class="tag">Copropietario</span>
+            <h3>Los Bugs De Marcos</h3>
+            <a class="text-link" href="https://discord.gg/7QJbfVGFbm" target="_blank" rel="noopener noreferrer" aria-label="Unirme a LBDM en Discord, otra pestaña">Unirme a LBDM <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          </article>
+          <article class="community">
+            <img src="assets/bitsonic-thumb.webp" width="64" height="64" loading="lazy" decoding="async" alt="">
+            <span class="tag">Manager y desarrollador</span>
+            <h3>El BitSonico Community</h3>
+            <a class="text-link" href="https://discord.gg/kYpcsXu3gP" target="_blank" rel="noopener noreferrer" aria-label="Unirme a Bitsonic en Discord, otra pestaña">Unirme a Bitsonic <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          </article>
+          <article class="community">
+            <img src="assets/imkodo-thumb.webp" width="64" height="64" loading="lazy" decoding="async" alt="">
+            <span class="tag">Servidor de Discord</span>
+            <h3>La cueva de <span>꧁1𝖒𝖐𝖔𝖉0꧂</span></h3>
+            <a class="text-link" href="https://discord.gg/hGeBdUxYKx" target="_blank" rel="noopener noreferrer" aria-label="Unirme a la cueva de 1mkod0 en Discord, otra pestaña">Unirme a la cueva <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="sobre-mi" aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="about-copy">
+          <h2 id="about-title">Fuera del código<span>.</span></h2>
+          <p>Si estoy jugando, seguramente ando en GTA V, en Fortnite sin construcción o probando otro shader en Minecraft. Así empezó LUMORA.</p>
+          <p>Me gusta entender cómo funcionan las cosas. A veces uso IA para probar una idea; otras veces la idea es ver cuánta IA aguanta mi PC.</p>
+        </div>
+        <div class="record" id="musica">
+          <div class="vinyl" aria-hidden="true"><span></span></div>
+          <div>
+            <h3>Mi laboratorio musical</h3>
+            <p>Escucho a Rachie, DECO*27, Hatsune Miku, Kasane Teto y Ado. Y siempre vuelvo a «Levels», de Avicii.</p>
+            <a class="text-link" href="/canciones/">Escuchar mis temas hechos con IA <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap contact" id="contacto" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">¿Hablamos<span>?</span></h2>
+        <a class="text-link" href="https://github.com/TheGaspyGames">TheGaspyGames en GitHub <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+      </div>
+      <div class="profile">
+        <div>
+          <span class="tag">Discord · <span id="profile-name">Gaspy</span></span>
+          <strong id="profile-handle">the_gaspy_games</strong>
+        </div>
+        <button class="button primary" id="copy-handle" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copiar Discord</span></button>
+        <span class="copy-status" role="status"></span>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Gaspy · Portafolio personal</span>
+      <a class="text-link" href="#inicio">Volver arriba <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
 </body>
 </html>
